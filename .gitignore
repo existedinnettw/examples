@@ -2,3 +2,8 @@
 .DS_Store
 .vscode/
 .venv/
+uv.lock
+*.dll
+*.so
+*.exe
+*.bin

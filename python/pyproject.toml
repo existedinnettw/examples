@@ -1,20 +1,22 @@
-[tool.poetry]
+[project]
 name = "flet-examples"
 version = "0.1.0"
 description = "Sample apps for Flet"
-authors = ["Appveyor Systems Inc. <hello@flet.dev>"]
-license = "Apache-2.0"
+authors = [{ name = "Appveyor Systems Inc.", email = "hello@flet.dev" }]
+requires-python = "~=3.10"
 readme = "README.md"
+license = "Apache-2.0"
+dependencies = [
+    "flet>=0.27.2,<0.28",
+    "flet-contrib>=2023.8.9,<2024",
+]
 
-[tool.poetry.dependencies]
-python = "^3.10"
-flet = "^0.27.2"
-flet-contrib = "^2023.8.9"
-
-[tool.poetry.group.dev.dependencies]
-black = "^23.3.0"
-flet = {extras = ["all"], version = "^0.27.2"}
+[dependency-groups]
+dev = [
+    "black>=23.3.0,<24",
+    "flet[all]>=0.27.2,<0.28",
+]
 
 [build-system]
-requires = ["poetry-core"]
-build-backend = "poetry.core.masonry.api"
+requires = ["hatchling"]
+build-backend = "hatchling.build"
